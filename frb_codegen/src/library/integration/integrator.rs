@@ -340,7 +340,12 @@ pub(crate) fn pub_add_dependency_frb(
         flutter_pub_add(&["flutter_rust_bridge", "--path=../../frb_dart"], pwd)?;
     } else {
         flutter_pub_add(
-            &[concat!("flutter_rust_bridge:", env!("CARGO_PKG_VERSION"))],
+            &[
+                "flutter_rust_bridge",
+                "--git-url=https://github.com/teddichiiwa/flutter_rust_bridge",
+                "--git-ref=v2.11.1-custom",
+                "--git-path=frb_dart",
+            ],
             pwd,
         )?;
     };
