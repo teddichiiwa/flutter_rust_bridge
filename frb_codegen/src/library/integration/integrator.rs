@@ -311,10 +311,11 @@ fn pub_add_dependencies(
     // frb-coverage:ignore-end
     match template {
         Template::App => flutter_pub_add(&[rust_crate_name, "--path=rust_builder"], None)?,
-        Template::Plugin => flutter_pub_add(
-            &["integration_test", "--dev", "--sdk=flutter"],
-            Some(Path::new("example")),
-        )?,
+        // Template::Plugin => flutter_pub_add(
+        //     &["integration_test", "--dev", "--sdk=flutter"],
+        //     Some(Path::new("example")),
+        // )?,
+        _ => (),
     }
 
     pub_add_dependency_frb(enable_local_dependency, None)?;
@@ -323,7 +324,7 @@ fn pub_add_dependencies(
     // flutter_pub_add(&["ffigen:8.0.2", "--dev"])?;
 
     if enable_integration_test {
-        flutter_pub_add(&["integration_test", "--dev", "--sdk=flutter"], None)?;
+        // flutter_pub_add(&["integration_test", "--dev", "--sdk=flutter"], None)?;
         // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
         // frb-coverage:ignore-start
     }
